@@ -1,0 +1,2 @@
+APP_NAME = "CUTREEL"
+VERSION = "1.2.4"

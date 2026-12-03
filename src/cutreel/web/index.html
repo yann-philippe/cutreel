@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUTREEL</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">CUTREEL <small id="ver"></small></div>
+  <div class="spacer"></div>
+  <button id="btn-new" class="ghost">Nouveau projet</button>
+</header>
+
+<main>
+  <section id="col-photos">
+    <div class="toolbar">
+      <label class="btn primary">+ Photos<input id="file-photos" type="file" accept="image/*" multiple hidden></label>
+      <button id="btn-segall">Détourer tout</button>
+    </div>
+    <div id="drop">Glisse tes photos ici (ordre = ordre du montage)</div>
+    <div id="segprog" class="progress hidden"><div></div><span></span></div>
+    <ol id="list"></ol>
+  </section>
+
+  <section id="col-preview">
+    <div id="stage">
+      <img id="frame" alt="">
+      <video id="video" controls hidden></video>
+      <div id="empty">Ajoute des photos pour commencer</div>
+    </div>
+    <div class="scrub">
+      <input id="scrub" type="range" min="0" max="1" step="0.01" value="0">
+      <span id="tlabel">0.00 / 0.00 s</span>
+    </div>
+    <div id="tlbar" title="Clique pour aller à un moment"></div>
+    <div class="legend"><i class="seg intro"></i>départ <i class="seg cut"></i>sujet <i class="seg reveal"></i>fond <i class="seg hold"></i>pause <i class="seg end"></i>fin</div>
+    <div class="actions">
+      <button id="btn-preview">Aperçu vidéo</button>
+      <button id="btn-export" class="primary">Exporter MP4</button>
+      <button id="btn-cancel" class="ghost hidden">Annuler</button>
+    </div>
+    <div id="jobprog" class="progress hidden"><div></div><span></span></div>
+    <div id="result"></div>
+  </section>
+
+  <section id="col-settings">
+    <div id="settings"></div>
+  </section>
+</main>
+
+<div id="editor" class="modal hidden">
+  <div class="modal-bar">
+    <strong id="ed-title"></strong>
+    <label class="chk"><input type="radio" name="tool" value="add" checked> Ajouter</label>
+    <label class="chk"><input type="radio" name="tool" value="erase"> Gommer</label>
+    <label class="chk">Pinceau <input id="ed-size" type="range" min="3" max="250" value="40"></label>
+    <button id="ed-undo">Annuler (Ctrl+Z)</button>
+    <button id="ed-ai">Relancer l'IA</button>
+    <button id="ed-all">Tout garder</button>
+    <button id="ed-none">Tout effacer</button>
+    <span class="spacer"></span>
+    <span class="hint">Molette : zoom · Alt + glisser : déplacer · X : ajouter/gommer</span>
+    <button id="ed-cancel" class="ghost">Fermer</button>
+    <button id="ed-save" class="primary">Enregistrer</button>
+  </div>
+  <div id="ed-view">
+    <div id="ed-stage"><canvas id="ed-img"></canvas><canvas id="ed-mask"></canvas></div>
+    <div id="ed-cursor"></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

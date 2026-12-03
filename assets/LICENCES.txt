@@ -1,0 +1,5 @@
+Composants tiers (voir requirements.txt) : Starlette, uvicorn, python-multipart, imageio-ffmpeg (ffmpeg embarque),
+Pillow, OpenCV, ONNX Runtime, NumPy.
+
+Modeles de detourage (telecharges separement dans models/) : BiRefNet (conversion ONNX onnx-community/BiRefNet_lite),
+BEN2, etc. Verifier la licence de chaque modele avant un usage commercial.

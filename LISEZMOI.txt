@@ -1,0 +1,49 @@
+CUTREEL - montage photo "sujet detoure puis fond qui se revele"
+=================================================================
+
+PRINCIPE
+  Photo 1 affichee. Puis le sujet detoure de la photo 2 apparait par-dessus la photo 1,
+  reste un instant, et le fond de la photo 2 se revele pour completer l'image.
+  Puis le sujet de la photo 3 se pose sur la photo 2, et ainsi de suite.
+
+LANCEMENT
+  Windows : double-clic sur LANCER.bat
+  Mac     : double-clic sur LANCER.command (1re fois : clic droit > Ouvrir)
+  Le navigateur s'ouvre sur http://127.0.0.1:8765 (local uniquement, rien n'est envoye en ligne).
+  Premier lancement : tout s'installe automatiquement (Python, dependances, modele IA) : compter 5 a 10 minutes.
+
+UTILISATION
+  1. Rien a installer : le modele de detourage (BiRefNet lite, 224 Mo) se telecharge tout seul au 1er lancement.
+  2. "+ Photos" ou glisser-deposer. Ordre de la liste = ordre du montage (glisser pour reordonner).
+  3. Le detourage est lance automatiquement. Bouton "Masque" pour retoucher au pinceau
+     (Ajouter / Gommer, molette = zoom, Alt + glisser = deplacer, Ctrl+Z, X = changer d'outil).
+  4. Reglages a droite : durees, rampe globale (acceleration / deceleration), effets, contour, audio.
+  5. Curseur sous l'apercu : image exacte a n'importe quel instant. "Apercu vidéo" : mini rendu rapide.
+  6. "Exporter MP4" : fichier final dans DATA/output.
+
+VITESSE
+  Sujet affiche / Revelation fond / Pause photo : durees par defaut, modifiables photo par photo.
+  Rampe globale : Acceleration = les elements raccourcissent du debut a la fin (facteur reglable,
+  progressive ou lineaire). Deceleration = l'inverse.
+  Duree cible : force la duree totale (ex. caler sur la musique), les durees sont mises a l'echelle.
+
+AUDIO
+  MP3, WAV, M4A, AAC, OGG, FLAC. Debut d'extrait, fondus, volume. L'audio est coupe a la fin de la video.
+
+DONNEES
+  DATA/project : photos, masques, audio, project.json (sauvegarde automatique).
+  DATA/output  : videos exportees.   DATA/LOGS : journaux d'erreurs.
+  models/      : modeles ONNX de detourage.
+  La mise a jour ne touche jamais DATA, models ni _env.
+
+HISTORIQUE
+  1.2.4  Mac Intel : opencv 4.10 (version precompilee), pip refuse de compiler (--only-binary).
+  1.2.3  Correctif Mac Intel : onnxruntime 1.19.2 (plus de roues recentes pour Mac Intel), Python 3.12 prefere.
+  1.2.2  Correctif Mac : certificats SSL (certifi) pour le telechargement du modele avec Python python.org / portable.
+  1.2.1  Mac : correctif du telechargement automatique de Python (passe par uv, plus fiable ; messages d'erreur detailles).
+  1.2.0  Installation 100% automatique : Mac = Python portable telecharge si absent ; modele IA telecharge
+         au 1er lancement (le detourage attend la fin du telechargement puis repart seul).
+  1.1.0  Boucle : case "Boucle sur photo 1" (le sujet de la photo 1 revient en fin de montage, derniere image = premiere).
+  1.0.0  Version initiale : detourage BiRefNet lite (ONNX) + secours GrabCut, editeur de masque,
+         6 effets d'entree, 7 revelations, rampe globale, duree cible, audio, formats 9:16 / 1:1 / 4:5 / 16:9,
+         apercu image par image et video, export MP4 H.264.
